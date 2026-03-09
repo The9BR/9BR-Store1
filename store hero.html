@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T-Shirt Store Hero</title>
+  
+  <style>
+    /* Base Resets */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden; 
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      color: #1a1a1a;
+      background-color: #fff;
+    }
+
+    /* Main Container */
+    .hero-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      padding: 2rem;
+      z-index: 1;
+    }
+
+    /* Video Background */
+    .bg-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -1; 
+    }
+
+    /* Top Navigation */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center; 
+      z-index: 10;
+      font-weight: bold;
+      font-size: 0.9rem;
+      text-transform: lowercase;
+      width: 100%;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      line-height: 1.1;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #a0a0a0; 
+      transition: color 0.2s;
+    }
+
+    .nav-links a.active, 
+    .nav-links a:hover {
+      color: #1a1a1a; 
+    }
+
+    /* أيقونة السلة */
+    .cart-icon {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: transform 0.2s ease;
+      margin-right: 4rem; /* زدت المسافة هنا بشكل كبير عشان تندف لليسار براحتها */
+    }
+
+    .cart-icon:hover {
+      transform: scale(1.1);
+    }
+
+    /* Giant Split Text */
+    .giant-text {
+      position: absolute;
+      top: 45%;
+      transform: translateY(-50%);
+      font-size: 8vw; 
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      z-index: 1; 
+      color: #1a1a1a;
+    }
+
+    .left-text {
+      left: 5%;
+    }
+
+    .right-text {
+      right: 5%;
+    }
+
+    /* Bottom Left Info */
+    .bottom-left-info {
+      position: absolute;
+      bottom: 5%;
+      left: 5%;
+      max-width: 300px;
+      z-index: 10;
+    }
+
+    .smile-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .bottom-left-info h2 {
+      font-size: 1.8rem;
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+      font-weight: 800;
+    }
+
+    .bottom-left-info p {
+      font-size: 0.85rem;
+      line-height: 1.4;
+      font-weight: bold;
+      text-transform: lowercase;
+    }
+
+    /* Bottom Right Featured Card */
+    .bottom-right-card {
+      position: absolute;
+      bottom: 5%;
+      right: 5%;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .mini-product-box {
+      border: 1px solid #1a1a1a;
+      border-radius: 20px;
+      padding: 0; 
+      width: 180px;
+      height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center; 
+      align-items: center;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(5px);
+      overflow: hidden; 
+    }
+
+    .mini-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; 
+    }
+
+    .action-button {
+      text-decoration: none;
+      color: #1a1a1a;
+      border: 1px solid #1a1a1a;
+      border-radius: 50px;
+      padding: 0.6rem 1.5rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+      text-transform: lowercase;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .action-button:hover {
+      background-color: #1a1a1a;
+      color: #ffffff;
+    }
+
+    /* =========================================
+       📱 إعدادات الجوال (Mobile Responsiveness) 📱
+       ========================================= */
+    @media (max-width: 768px) {
+      .hero-container {
+        padding: 1.5rem; 
+      }
+
+      .navbar {
+        flex-wrap: nowrap; 
+      }
+      .logo {
+        font-size: 1rem;
+        line-height: 1;
+      }
+      
+      .cart-icon {
+        margin-right: 1rem; /* رجعناها مناسبة للجوال عشان ما تضغط على الروابط */
+      }
+      
+      .cart-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .nav-links {
+        gap: 0.6rem;
+        font-size: 0.65rem;
+      }
+
+      .giant-text {
+        font-size: 8vw; 
+      }
+      .left-text {
+        left: 3%; 
+      }
+      .right-text {
+        right: 3%; 
+      }
+
+      .bottom-left-info {
+        display: none;
+      }
+
+      .bottom-right-card {
+        bottom: 5%;
+        right: 5%;
+        gap: 0.5rem;
+      }
+      .mini-product-box {
+        width: 100px;
+        height: 130px;
+        padding: 0; 
+        border-radius: 12px;
+      }
+      
+      .action-button {
+        padding: 0.4rem 1rem;
+        font-size: 0.65rem;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="hero-container">
+    
+    <video autoplay loop muted playsinline class="bg-video">
+      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3AgpJWMXQM6vjLModeaI2iaFbjM/hf_20260309_031826_cb6837bd-1511-4671-a236-1ce517de4a0a.mp4" type="video/mp4">
+    </video>
+
+    <nav class="navbar">
+      <div class="logo">super<br>tees</div>
+      
+      <div class="nav-links">
+        <a href="#" class="active">main</a>
+        <a href="#">shop</a>
+        <a href="#">custom</a>
+        <a href="#">fun stuff</a>
+      </div>
+      
+      <div class="cart-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+      </div>
+    </nav>
+
+    <h1 class="giant-text left-text">Super</h1>
+    <h1 class="giant-text right-text">tees</h1>
+
+    <div class="bottom-left-info">
+      <div class="smile-icon">🙂</div>
+      <h2>Soft shirts.<br>Big smiles.</h2>
+      <p>No itchy tags. No boring rules. Just super comfy clothes you will love to wear every single day. Easy peasy.</p>
+    </div>
+
+    <div class="bottom-right-card">
+      <div class="mini-product-box">
+        <div class="mini-placeholder">
+          <img src="https://i.ibb.co/5XyDRt5W/image-removebg-preview.png" alt="Featured Aura Jacket" />
+        </div>
+      </div>
+      <a href="#" class="action-button">new shirts ↗</a>
+    </div>
+
+  </div>
+
+</body>
+</html>
